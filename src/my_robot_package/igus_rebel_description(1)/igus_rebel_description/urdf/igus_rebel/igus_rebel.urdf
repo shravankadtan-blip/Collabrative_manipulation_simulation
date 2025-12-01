@@ -1,0 +1,187 @@
+<?xml version="1.0"?>
+<robot name="igus_rebel">
+
+  <!-- Material Definitions -->
+  <material name="black">
+    <color rgba="0.0 0.0 0.0 1.0"/> <!-- Pure black -->
+  </material>
+
+  <material name="orange">
+    <color rgba="1.0 0.55 0.0 1.0"/> <!-- Bright orange -->
+  </material>
+
+  <!-- Base Link (Black) -->
+  <link name="igus_rebel_base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint0.dae"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint0.stl" scale="0.0001 0.0001 0.0001"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+  </link>
+
+  <!-- Joint 1 (Orange) -->
+  <joint name="joint1" type="revolute">
+    <parent link="igus_rebel_base_link"/>
+    <child link="link_1"/>
+    <origin rpy="0 0 0" xyz="0 0 0.103"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="330.0" lower="-3.12414" upper="3.12414" velocity="0.7854"/>
+  </joint>
+
+  <link name="link_1">
+    <visual>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint1.dae"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint1.stl" scale="0.0001 0.0001 0.0001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 2 (Orange) -->
+  <joint name="joint2" type="revolute">
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <origin rpy="0 0 0" xyz="0 0 0.149"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="330.0" lower="-1.39626" upper="2.44346" velocity="0.7854"/>
+  </joint>
+
+  <link name="link_2">
+    <visual>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint2.dae"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint2.stl" scale="0.0001 0.0001 0.0001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 3 (Orange) -->
+  <joint name="joint3" type="revolute">
+    <parent link="link_2"/>
+    <child link="link_5"/>
+    <origin rpy="0 0 0" xyz="0 0 0.237"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="330.0" lower="-1.39626" upper="2.44346" velocity="0.7854"/>
+  </joint>
+
+  <link name="link_5">
+    <visual>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint3.dae"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint3.stl" scale="0.0001 0.0001 0.0001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 4 (Orange) -->
+  <joint name="joint4" type="revolute">
+    <parent link="link_5"/>
+    <child link="link_6"/>
+    <origin rpy="0 0 0" xyz="0 0 0.127"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="330.0" lower="-3.12414" upper="3.12414" velocity="0.7854"/>
+  </joint>
+
+  <link name="link_6">
+    <visual>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint4.dae"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint4.stl" scale="0.0001 0.0001 0.0001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 5 (Orange) -->
+  <joint name="joint5" type="revolute">
+    <parent link="link_6"/>
+    <child link="link_7"/>
+    <origin rpy="0 0 0" xyz="0 0 0.170"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="330.0" lower="-1.5708" upper="1.5708" velocity="0.7854"/>
+  </joint>
+
+  <link name="link_7">
+    <visual>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint5.dae"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint5.stl" scale="0.0001 0.0001 0.0001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 6 (Orange) -->
+  <joint name="joint6" type="revolute">
+    <parent link="link_7"/>
+    <child link="link_8"/>
+    <origin rpy="0 0 0" xyz="0 0 0.123"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="330.0" lower="-3.12414" upper="3.12414" velocity="0.7854"/>
+  </joint>
+
+  <link name="link_8">
+    <visual>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint6.dae"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://igus_rebel_description/meshes/igus_rebel/Joint6.stl" scale="0.0001 0.0001 0.0001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Flange (Black, fixed) -->
+  <joint name="joint7" type="fixed">
+    <parent link="link_8"/>
+    <child link="flange"/>
+    <origin rpy="0 -1.5708 0" xyz="0 0 0"/>
+  </joint>
+
+  <link name="flange">
+    <visual>
+      <geometry>
+        <box size="0.02 0.02 0.02"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+</robot>
+

@@ -1,0 +1,44 @@
+[0.033s] Invoking command in '/home/shravan/ros2_ws/build/my_robot_package': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/shravan/ros2_ws/src/my_robot_package -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/shravan/ros2_ws/install/my_robot_package
+[0.311s] -- The C compiler identification is GNU 11.4.0
+[0.450s] -- The CXX compiler identification is GNU 11.4.0
+[0.461s] -- Detecting C compiler ABI info
+[0.584s] -- Detecting C compiler ABI info - done
+[0.587s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.587s] -- Detecting C compile features
+[0.589s] -- Detecting C compile features - done
+[0.591s] -- Detecting CXX compiler ABI info
+[0.698s] -- Detecting CXX compiler ABI info - done
+[0.704s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.704s] -- Detecting CXX compile features
+[0.705s] -- Detecting CXX compile features - done
+[0.744s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.884s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.954s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.993s] -- Found ament_lint_auto: 0.12.14 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[1.070s] -- Added test 'lint_cmake' to check CMake code style
+[1.071s] -- Added test 'xmllint' to check XML markup files
+[1.075s] -- Configuring done
+[1.084s] -- Generating done
+[1.090s] -- Build files have been written to: /home/shravan/ros2_ws/build/my_robot_package
+[1.100s] Invoked command in '/home/shravan/ros2_ws/build/my_robot_package' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/shravan/ros2_ws/src/my_robot_package -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/shravan/ros2_ws/install/my_robot_package
+[1.102s] Invoking command in '/home/shravan/ros2_ws/build/my_robot_package': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/shravan/ros2_ws/build/my_robot_package -- -j6 -l6
+[1.149s] Invoked command in '/home/shravan/ros2_ws/build/my_robot_package' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/shravan/ros2_ws/build/my_robot_package -- -j6 -l6
+[1.163s] Invoking command in '/home/shravan/ros2_ws/build/my_robot_package': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/shravan/ros2_ws/build/my_robot_package
+[1.171s] -- Install configuration: ""
+[1.171s] -- Execute custom install script
+[1.171s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/ament_index/resource_index/package_run_dependencies/my_robot_package
+[1.181s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/ament_index/resource_index/parent_prefix_path/my_robot_package
+[1.192s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/environment/ament_prefix_path.sh
+[1.203s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/environment/ament_prefix_path.dsv
+[1.213s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/environment/path.sh
+[1.222s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/environment/path.dsv
+[1.233s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/local_setup.bash
+[1.244s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/local_setup.sh
+[1.255s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/local_setup.zsh
+[1.267s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/local_setup.dsv
+[1.278s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/package.dsv
+[1.286s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/ament_index/resource_index/packages/my_robot_package
+[1.299s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/cmake/my_robot_packageConfig.cmake
+[1.309s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/cmake/my_robot_packageConfig-version.cmake
+[1.324s] -- Symlinking: /home/shravan/ros2_ws/install/my_robot_package/share/my_robot_package/package.xml
+[1.341s] Invoked command in '/home/shravan/ros2_ws/build/my_robot_package' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/shravan/ros2_ws/build/my_robot_package

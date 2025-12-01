@@ -1,0 +1,358 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="igus_rebel">
+
+  <!-- Properties -->
+  <xacro:property name="dark_grey_rgba" value="0.098 0.098 0.098 1.000" />
+  <xacro:property name="scale" value="0.0001 0.0001 0.0001" />
+  <xacro:property name="effort_limit" value="330.0" />
+  <xacro:property name="velocity_limit" value="0.7854" />
+  <xacro:property name="damping" value="0.0" />
+  <xacro:property name="friction" value="0.0" />
+  <xacro:property name="body_color_rgba" value="0.3451 0.3451 0.3451 1.0" />
+  <xacro:property name="finger_color_rgba" value="0.0 0.0 0.0 1.0" />
+  <xacro:property name="cylinder_radius" value="0.039" />
+  <xacro:property name="cylinder_length" value="0.006" />
+  <xacro:property name="box_size_first_link" value="0.08 0.06 0.069" />
+  <xacro:property name="box_size_finger_base" value="0.03 0.01 0.008" />
+  <xacro:property name="finger_size" value="0.01 0.01 0.035" />
+  <xacro:property name="prismatic_limit" value="0.03" />
+  <xacro:property name="effort" value="300" />
+  <xacro:property name="velocity" value="2.0" />
+
+  <!-- Material Definition -->
+  <material name="dark_grey">
+    <color rgba="${dark_grey_rgba}" />
+  </material>
+  <material name="body_color">
+    <color rgba="${body_color_rgba}" />
+  </material>
+  <material name="finger_color">
+    <color rgba="${finger_color_rgba}" />
+  </material>
+
+  <!-- Macro for Links -->
+  <xacro:macro name="rebel_link" params="name mesh_file collision_file mass ixx iyy izz origin_xyz origin_rpy">
+    <link name="${name}">
+      <visual>
+        <geometry>
+          <mesh filename="${mesh_file}" />
+        </geometry>
+        <origin xyz="${origin_xyz}" rpy="${origin_rpy}" />
+        <material name="dark_grey" />
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="${collision_file}" scale="${scale}" />
+        </geometry>
+        <origin xyz="${origin_xyz}" rpy="${origin_rpy}" />
+      </collision>
+      <inertial>
+        <mass value="${mass}" />
+        <inertia ixx="${ixx}" ixy="0.0" ixz="0.0" iyy="${iyy}" iyz="0.0" izz="${izz}" />
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <!-- Macro for Joints -->
+  <xacro:macro name="rebel_joint" params="name parent child type xyz rpy axis lower upper">
+    <joint name="${name}" type="${type}">
+      <parent link="${parent}" />
+      <child link="${child}" />
+      <origin xyz="${xyz}" rpy="${rpy}" />
+      <axis xyz="${axis}" />
+      <limit effort="${effort_limit}" lower="${lower}" upper="${upper}" velocity="${velocity_limit}" />
+      <dynamics damping="${damping}" friction="${friction}" />
+    </joint>
+  </xacro:macro>
+
+  <!-- Base Link -->
+  <xacro:rebel_link
+    name="igus_rebel_base_link"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint0.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint0.stl"
+    mass="1.0" ixx="1.0" iyy="1.0" izz="1.0"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />-
+  
+  <!-- Joint 1 -->
+  <xacro:rebel_joint
+    name="joint1"
+    parent="igus_rebel_base_link"
+    child="link_1"
+    type="revolute"
+    xyz="0.0 0 0.103"
+    rpy="0.0 0.0 0.0"
+    axis="0 0 1"
+    lower="-3.12414"
+    upper="3.12414" />
+  <xacro:rebel_link
+    name="link_1"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint1.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint1.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 2 -->
+  <xacro:rebel_joint
+    name="joint2"
+    parent="link_1"
+    child="link_2"
+    type="revolute"
+    xyz="0.0 0.0 0.149"
+    rpy="0.0 0.0 0.0"
+    axis="0 1 0"
+    lower="-1.39626"
+    upper="2.44346" />
+  <xacro:rebel_link
+    name="link_2"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint2.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint2.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 3 -->
+  <xacro:rebel_joint
+    name="joint3"
+    parent="link_2"
+    child="link_5"
+    type="revolute"
+    xyz="0.0 0.0 0.237"
+    rpy="0.0 0.0 0.0"
+    axis="0 1 0"
+    lower="-1.39626"
+    upper="2.44346" />
+  <xacro:rebel_link
+    name="link_5"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint3.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint3.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 4 -->
+  <xacro:rebel_joint
+    name="joint4"
+    parent="link_5"
+    child="link_6"
+    type="revolute"
+    xyz="0.0 0.0 0.127"
+    rpy="0.0 0.0 0.0"
+    axis="0 0 1"
+    lower="-3.12414"
+    upper="3.12414" />
+  <xacro:rebel_link
+    name="link_6"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint4.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint4.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 5 -->
+  <xacro:rebel_joint
+    name="joint5"
+    parent="link_6"
+    child="link_7"
+    type="revolute"
+    xyz="0.0 0.0 0.170"
+    rpy="0.0 0.0 0.0"
+    axis="0 1 0"
+    lower="-1.5708"
+    upper="1.5708" />
+  <xacro:rebel_link
+    name="link_7"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint5.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint5.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 6 -->
+  <xacro:rebel_joint
+    name="joint6"
+    parent="link_7"
+    child="link_8"
+    type="revolute"
+    xyz="0.0 0.0 0.126"
+    rpy="0.0 0.0 0.0"
+    axis="0 0 1"
+    lower="-3.12414"
+    upper="3.12414" />
+  <xacro:rebel_link
+    name="link_8"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint6.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint6.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Fixed Joint -->
+  <joint name="joint7" type="fixed">
+    <parent link="link_8" />
+    <child link="base_link" />
+    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder radius="${cylinder_radius}" length="${cylinder_length}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <material name="body_color" />
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="${cylinder_radius}" length="${cylinder_length}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0" />
+      <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
+    </inertial>
+  </link>
+
+  <joint name="joint8" type="fixed">
+    <parent link="base_link" />
+    <child link="first_link" />
+    <origin xyz="0.0 0.0 0.003" rpy="0.0 0.0 0.0" />
+  </joint>
+
+  <link name="first_link">
+    <visual>
+      <geometry>
+        <box size="${box_size_first_link}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.0345" />
+      <material name="body_color" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${box_size_first_link}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.0345" />
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0" />
+      <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
+    </inertial>
+  </link>
+
+<!-- Fixed Joints for Finger Bases -->
+  <joint name="joint9" type="fixed">
+    <parent link="first_link" />
+    <child link="left_finger_base" />
+    <origin xyz="0 0 0.069" />
+  </joint>
+
+  <joint name="joint10" type="fixed">
+    <parent link="first_link" />
+    <child link="right_finger_base" />
+    <origin xyz="0 0 0.069" />
+  </joint>
+
+  <!-- Left Finger Base -->
+  <link name="left_finger_base">
+    <visual>
+      <geometry>
+        <box size="${box_size_finger_base}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="0.015 0 0.004" />
+      <material name="body_color" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${box_size_finger_base}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="0.015 0 0.004" />
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0" />
+      <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
+    </inertial>
+  </link>
+
+  <!-- Right Finger Base -->
+  <link name="right_finger_base">
+    <visual>
+      <geometry>
+        <box size="${box_size_finger_base}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="-0.02 0 0.004" />
+      <material name="body_color" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${box_size_finger_base}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="-0.02 0 0.004" />
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0" />
+      <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
+    </inertial>
+  </link>
+
+  <joint
+    name="joint11" type="prismatic">
+    <origin xyz="0.0 0.0 0.005" rpy="0.0 0.0 0.0" />
+    <parent link="left_finger_base" />
+    <child link="left_finger" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="0.03" effort="300" velocity="2" />
+  </joint>
+
+  <joint
+    name="joint12" type="prismatic">
+    <origin xyz="0.0 0.0 0.005" rpy="0.0 0.0 0.0" />
+    <parent link="right_finger_base" />
+    <child link="right_finger" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="0.03" effort="300" velocity="2" />
+  </joint>
+
+  <!-- Left Finger -->
+  <link name="left_finger">
+    <visual>
+      <geometry>
+        <box size="${finger_size}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="-0.005 0 0.0175" />
+      <material name="finger_color" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${finger_size}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="-0.005 0 0.0175" />
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0" />
+      <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
+    </inertial>
+  </link>
+
+  <link name="right_finger">
+    <visual>
+      <geometry>
+        <box size="${finger_size}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="0.005 0 0.0175" />
+      <material name="finger_color" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${finger_size}" />
+      </geometry>
+      <origin rpy="0 0 0" xyz="0.005 0 0.0175" />
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0" />
+      <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
+    </inertial>
+  </link>
+
+</robot>
+

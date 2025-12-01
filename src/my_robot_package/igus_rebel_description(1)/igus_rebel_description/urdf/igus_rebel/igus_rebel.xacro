@@ -1,0 +1,186 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="igus_rebel">
+
+  <!-- Properties -->
+  <xacro:property name="dark_grey_rgba" value="0.098 0.098 0.098 1.000" />
+  <xacro:property name="scale" value="0.0001 0.0001 0.0001" />
+  <xacro:property name="effort_limit" value="330.0" />
+  <xacro:property name="velocity_limit" value="0.7854" />
+  <xacro:property name="damping" value="0.0" />
+  <xacro:property name="friction" value="0.0" />
+
+  <!-- Material Definition -->
+  <material name="dark_grey">
+    <color rgba="${dark_grey_rgba}" />
+  </material>
+
+  <!-- Macro for Links -->
+  <xacro:macro name="rebel_link" params="name mesh_file collision_file mass ixx iyy izz origin_xyz origin_rpy">
+    <link name="${name}">
+      <visual>
+        <geometry>
+          <mesh filename="${mesh_file}" />
+        </geometry>
+        <origin xyz="${origin_xyz}" rpy="${origin_rpy}" />
+        <material name="dark_grey" />
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="${collision_file}" scale="${scale}" />
+        </geometry>
+        <origin xyz="${origin_xyz}" rpy="${origin_rpy}" />
+      </collision>
+      <inertial>
+        <mass value="${mass}" />
+        <inertia ixx="${ixx}" ixy="0.0" ixz="0.0" iyy="${iyy}" iyz="0.0" izz="${izz}" />
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <!-- Macro for Joints -->
+  <xacro:macro name="rebel_joint" params="name parent child type xyz rpy axis lower upper">
+    <joint name="${name}" type="${type}">
+      <parent link="${parent}" />
+      <child link="${child}" />
+      <origin xyz="${xyz}" rpy="${rpy}" />
+      <axis xyz="${axis}" />
+      <limit effort="${effort_limit}" lower="${lower}" upper="${upper}" velocity="${velocity_limit}" />
+      <dynamics damping="${damping}" friction="${friction}" />
+    </joint>
+  </xacro:macro>
+
+  <!--add dummy link with no inertia or mass-->
+  <link name="dummy"/>
+  <joint name="dummy_joint" type="fixed">
+    <parent link="dummy" />
+    <child link="igus_rebel_base_link" />
+    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+  </joint>
+
+  <!-- Base Link -->
+  <xacro:rebel_link
+    name="igus_rebel_base_link"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint0.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint0.stl"
+    mass="1.0" ixx="1.0" iyy="1.0" izz="1.0"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />-
+  
+  <!-- Joint 1 -->
+  <xacro:rebel_joint
+    name="joint1"
+    parent="igus_rebel_base_link"
+    child="link_1"
+    type="revolute"
+    xyz="0.0 0 0.103"
+    rpy="0.0 0.0 0.0"
+    axis="0 0 1"
+    lower="-3.12414"
+    upper="3.12414" />
+  <xacro:rebel_link
+    name="link_1"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint1.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint1.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 2 -->
+  <xacro:rebel_joint
+    name="joint2"
+    parent="link_1"
+    child="link_2"
+    type="revolute"
+    xyz="0.0 0.0 0.149"
+    rpy="0.0 0.0 0.0"
+    axis="0 1 0"
+    lower="-1.39626"
+    upper="2.44346" />
+  <xacro:rebel_link
+    name="link_2"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint2.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint2.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 3 -->
+  <xacro:rebel_joint
+    name="joint3"
+    parent="link_2"
+    child="link_5"
+    type="revolute"
+    xyz="0.0 0.0 0.237"
+    rpy="0.0 0.0 0.0"
+    axis="0 1 0"
+    lower="-1.39626"
+    upper="2.44346" />
+  <xacro:rebel_link
+    name="link_5"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint3.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint3.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 4 -->
+  <xacro:rebel_joint
+    name="joint4"
+    parent="link_5"
+    child="link_6"
+    type="revolute"
+    xyz="0.0 0.0 0.127"
+    rpy="0.0 0.0 0.0"
+    axis="0 0 1"
+    lower="-3.12414"
+    upper="3.12414" />
+  <xacro:rebel_link
+    name="link_6"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint4.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint4.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 5 -->
+  <xacro:rebel_joint
+    name="joint5"
+    parent="link_6"
+    child="link_7"
+    type="revolute"
+    xyz="0.0 0.0 0.170"
+    rpy="0.0 0.0 0.0"
+    axis="0 1 0"
+    lower="-1.5708"
+    upper="1.5708" />
+  <xacro:rebel_link
+    name="link_7"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint5.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint5.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Joint 6 -->
+  <xacro:rebel_joint
+    name="joint6"
+    parent="link_7"
+    child="link_8"
+    type="revolute"
+    xyz="0.0 0.0 0.126"
+    rpy="0.0 0.0 0.0"
+    axis="0 0 1"
+    lower="-3.12414"
+    upper="3.12414" />
+  <xacro:rebel_link
+    name="link_8"
+    mesh_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint6.dae"
+    collision_file="file://$(find igus_rebel_description)/meshes/igus_rebel/Joint6.stl"
+    mass="0.1" ixx="0.03" iyy="0.03" izz="0.03"
+    origin_xyz="0 0 0" origin_rpy="0 0 0" />
+
+  <!-- Fixed Joint -->
+  <joint name="joint7" type="fixed">
+    <parent link="link_8" />
+    <child link="flange" />
+    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 2.025" />
+  </joint>
+
+  <link name="flange" />
+
+</robot>
+

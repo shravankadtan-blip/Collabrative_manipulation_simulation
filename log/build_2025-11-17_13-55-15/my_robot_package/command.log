@@ -1,0 +1,6 @@
+Invoking command in '/home/shravan/ros2_ws/build/my_robot_package': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/shravan/ros2_ws/src/my_robot_package -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/shravan/ros2_ws/install/my_robot_package
+Invoked command in '/home/shravan/ros2_ws/build/my_robot_package' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/shravan/ros2_ws/src/my_robot_package -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/shravan/ros2_ws/install/my_robot_package
+Invoking command in '/home/shravan/ros2_ws/build/my_robot_package': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/shravan/ros2_ws/build/my_robot_package -- -j6 -l6
+Invoked command in '/home/shravan/ros2_ws/build/my_robot_package' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/shravan/ros2_ws/build/my_robot_package -- -j6 -l6
+Invoking command in '/home/shravan/ros2_ws/build/my_robot_package': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/shravan/ros2_ws/build/my_robot_package
+Invoked command in '/home/shravan/ros2_ws/build/my_robot_package' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/shravan/ros2_ws/build/my_robot_package
